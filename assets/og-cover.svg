@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#f7f4ee"/>
+  <g fill="#2f5d50" opacity=".95">
+    <circle cx="152" cy="132" r="26"/>
+    <circle cx="180" cy="160" r="26"/>
+    <circle cx="152" cy="188" r="26"/>
+    <circle cx="124" cy="160" r="26"/>
+  </g>
+  <rect x="96" y="248" width="1008" height="1" fill="#ded6c8"/>
+  <text x="96" y="360" font-family="Songti SC, Noto Serif CJK SC, Georgia, serif" font-size="86" fill="#1d1c19">Clover Studio</text>
+  <text x="96" y="432" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="38" fill="#2f5d50">祷告簿 · 每日读经打卡 · 经文壁纸 · 圣洁之路</text>
+  <text x="96" y="500" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="30" fill="#6a645a">把祷告、读经和一句经文，做成每天愿意打开的小工具</text>
+  <text x="96" y="562" font-family="ui-monospace, Menlo, monospace" font-size="22" fill="#9c7a38" letter-spacing="3">FLUTTER · ANDROID · 和合本经文</text>
+</svg>

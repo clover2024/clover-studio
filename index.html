@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="zh-CN" data-edit-key="clover-studio-edits" data-export-name="Clover Studio 工作室介绍">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Clover Studio｜祷告、读经、经文壁纸与圣洁之路</title>
+<meta name="description" content="Clover Studio 是一人的软件工作室，做信仰生活的日常工具：祷告簿、每日读经打卡、经文壁纸、圣洁之路。均为 Flutter 构建，以 Android 为主。" />
+<meta name="theme-color" content="#f7f4ee" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Clover Studio｜信仰生活的日常工具" />
+<meta property="og:description" content="祷告簿、每日读经打卡、经文壁纸、圣洁之路。把祷告、读经与一句经文，做成每天愿意打开的小工具。" />
+<meta property="og:image" content="assets/og-cover.svg" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Clover Studio","alternateName":"可萝工作室","description":"一人的软件工作室，做信仰生活的日常工具：祷告簿、每日读经打卡、经文壁纸、圣洁之路。","email":"clover.wang@qq.com","founder":{"@type":"Person","name":"Clover","url":"https://github.com/clover2024"}}
+</script>
+<style>
+  :root{
+    --paper:#f7f4ee; --paper-card:#fffdf9; --ink:#1d1c19; --ink-soft:#6a645a;
+    --line:#ded6c8; --line-soft:#eae3d6;
+    --teal:#2f5d50; --teal-deep:#1f4438; --gold:#9c7a38; --clay:#a8553f;
+    --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --shadow:0 1px 2px rgba(29,28,25,.04),0 14px 36px rgba(29,28,25,.07);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:88px}
+  body{margin:0;min-width:320px;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{width:min(1120px,calc(100% - 48px));margin:0 auto}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 16px;z-index:50}
+  .skip:focus{left:8px;top:8px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:40;background:rgba(247,244,238,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+  .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+  .brand b{font-family:var(--serif);font-weight:400;font-size:20px;letter-spacing:.03em}
+  .brand span{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--ink-soft);text-transform:uppercase}
+  .nav-links{display:flex;gap:26px;font-size:13.5px;color:var(--ink-soft)}
+  .nav-links a{text-decoration:none;padding:4px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+  .nav-links a:hover,.nav-links a:focus-visible{color:var(--teal);border-color:var(--teal)}
+  .nav-mail{font-size:13px;color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px;transition:color .2s,border-color .2s}
+  .nav-mail:hover{color:var(--clay);border-color:var(--clay)}
+
+  /* hero */
+  .hero{padding:92px 0 84px;display:grid;grid-template-columns:1.02fr .98fr;gap:72px;align-items:center}
+  .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;color:var(--teal);margin:0 0 24px;text-transform:uppercase}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.1vw,64px);line-height:1.28;letter-spacing:.01em;margin:0 0 26px;text-wrap:balance}
+  h1 em{font-style:normal;color:var(--teal);position:relative;white-space:nowrap}
+  h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:6px;background:rgba(47,93,80,.14)}
+  .lede{font-size:16.5px;color:var(--ink-soft);max-width:34em;margin:0 0 34px}
+  .actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-size:14px;padding:12px 22px;border-radius:2px;border:1px solid var(--line);background:var(--paper-card);transition:transform .2s,box-shadow .2s,border-color .2s,background .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#c9bfae}
+  .btn.primary{background:var(--teal);border-color:var(--teal);color:#fbf9f4}
+  .btn.primary:hover{background:var(--teal-deep)}
+  .btn small{font-family:var(--mono);font-size:11px;letter-spacing:.08em;opacity:.6}
+
+  /* hero visual: stacked verse cards */
+  .stackwrap{display:flex;flex-direction:column;gap:6px}
+  .stack{position:relative;min-height:508px}
+  .verse-card{position:absolute;width:min(292px,84%);background:var(--paper-card);border:1px solid var(--line);padding:34px 30px 30px;box-shadow:var(--shadow)}
+  .verse-card p{font-family:var(--serif);font-size:17px;line-height:1.95;margin:0 0 18px;color:#2a2823}
+  .verse-card cite{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--teal);font-style:normal}
+  .verse-card .mark{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:#b9b1a4;display:block;margin-bottom:22px}
+  .vc1{left:0;top:0;transform:rotate(-3.2deg)}
+  .vc2{left:22%;top:118px;transform:rotate(2.4deg);z-index:2}
+  .vc3{left:6%;top:262px;transform:rotate(-1.2deg);z-index:3;background:#f2f6f3}
+  .stack-note{margin:0;font-size:12.5px;color:var(--ink-soft);font-family:var(--mono);letter-spacing:.04em}
+
+  /* sections */
+  section{padding:78px 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin:0 0 12px}
+  .path{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;color:var(--gold)}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.4vw,38px);margin:0;letter-spacing:.02em}
+  .sec-note{color:var(--ink-soft);font-size:14.5px;margin:0 0 46px;max-width:52em}
+
+  /* apps */
+  .apps{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+  .app{background:var(--paper-card);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s}
+  .app:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#cfc5b4}
+  .cover{position:relative;aspect-ratio:16/10;padding:30px 30px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;overflow:hidden}
+  .cover::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 34px);pointer-events:none;opacity:.5}
+  .cover .num{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:rgba(255,255,255,.72);position:relative;z-index:1}
+  .cover .verse{font-family:var(--serif);font-size:16px;line-height:1.85;color:#fff;margin:0;position:relative;z-index:1;text-wrap:pretty}
+  .cover .ref{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:rgba(255,255,255,.78);position:relative;z-index:1}
+  .cover.teal{background:linear-gradient(150deg,#3a6d5e,#20443a)}
+  .cover.olive{background:linear-gradient(150deg,#5d6b3c,#39422a)}
+  .cover.dusk{background:linear-gradient(150deg,#42577a,#26334b)}
+  .cover.plum{background:linear-gradient(150deg,#6a4a63,#3f2c3b)}
+  .app-body{padding:26px 30px 30px;display:flex;flex-direction:column;flex:1}
+  .app-title{display:flex;align-items:baseline;gap:12px;margin:0 0 4px;font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:.02em}
+  .app-title span{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:#b3aa9b;text-transform:uppercase}
+  .app-desc{color:var(--ink-soft);font-size:14.5px;margin:12px 0 20px;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+  .tags li{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--ink-soft);border:1px solid var(--line-soft);padding:4px 9px;border-radius:2px;background:#faf7f1}
+  .app-link{align-self:flex-start;font-size:13.5px;text-decoration:none;color:var(--teal);border-bottom:1px solid rgba(47,93,80,.35);padding-bottom:3px;transition:color .2s,border-color .2s}
+  .app-link:hover{color:var(--teal-deep);border-color:var(--teal-deep)}
+  .app-pending{align-self:flex-start;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:#a9a092;padding-bottom:3px}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+  .about-grid p{color:var(--ink-soft);margin:0 0 18px}
+  .about-grid p strong{color:var(--ink);font-weight:600}
+  .principles{display:grid;gap:0;border-top:1px solid var(--line-soft)}
+  .principle{padding:20px 0;border-bottom:1px solid var(--line-soft);display:grid;grid-template-columns:104px 1fr;gap:20px;align-items:baseline}
+  .principle dt{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--gold)}
+  .principle dd{margin:0;font-size:14.5px;color:var(--ink-soft)}
+  .principle dd b{color:var(--ink);font-weight:600}
+
+  /* contact */
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:8px}
+  .contact-card{border:1px solid var(--line);background:var(--paper-card);padding:28px 30px;text-decoration:none;display:block;transition:transform .2s,box-shadow .2s,border-color .2s}
+  .contact-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#cfc5b4}
+  .contact-card .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:#b3aa9b;margin:0 0 12px}
+  .contact-card .v{font-family:var(--serif);font-size:19px;margin:0 0 6px;word-break:break-all}
+  .contact-card .d{font-size:13px;color:var(--ink-soft);margin:0}
+  .note{margin:34px 0 0;font-size:13px;color:var(--ink-soft);border-left:2px solid var(--line);padding-left:14px}
+
+  footer{border-top:1px solid var(--line);padding:34px 0 46px}
+  .foot{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--ink-soft)}
+  .foot .mono{font-family:var(--mono);font-size:11px;letter-spacing:.1em}
+
+  @media (max-width:960px){
+    .hero{grid-template-columns:1fr;gap:44px;padding:64px 0 60px}
+    .stackwrap{max-width:460px;margin:0 auto;width:100%}
+    .stack{min-height:500px}
+    .about-grid{grid-template-columns:1fr;gap:36px}
+    .apps{grid-template-columns:1fr}
+    .contact{grid-template-columns:1fr}
+  }
+  @media (max-width:680px){
+    .wrap{width:calc(100% - 36px)}
+    .nav{height:64px}
+    .nav-links{gap:16px;font-size:12.5px}
+    .brand span{display:none}
+    .nav-mail{display:none}
+    section{padding:56px 0}
+    .cover{aspect-ratio:auto;min-height:172px;padding:24px}
+    .app-body{padding:22px 24px 26px}
+    .principle{grid-template-columns:1fr;gap:6px}
+    .stack{min-height:470px}
+    .verse-card{width:88%;padding:26px 22px 24px}
+    .verse-card p{font-size:15.5px}
+    .vc2{left:12%;top:106px}
+    .vc3{top:236px;left:4%}
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
+  @media print{.edit-hotzone,.html-tools,.edit-toggle,header{display:none !important}.app,.verse-card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#apps">跳到应用列表</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Clover Studio 首页">
+      <b>Clover Studio</b><span>可萝工作室</span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#apps">应用</a>
+      <a href="#about">关于</a>
+      <a href="#contact">联系</a>
+    </nav>
+    <a class="nav-mail" href="mailto:clover.wang@qq.com">clover.wang@qq.com</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap" style="border-top:none">
+    <div>
+      <p class="eyebrow" data-edit-id="hero-eyebrow">一人工作室 · 信仰生活工具</p>
+      <h1 data-edit-id="hero-title">把祷告、读经和一句经文，做成<em>每天愿意打开</em>的小工具。</h1>
+      <p class="lede" data-edit-id="hero-lead">Clover Studio 是 Clover 一个人的软件工作室。这里目前有四款应用：祷告簿、每日读经打卡、经文壁纸、圣洁之路。都用 Flutter 写，以 Android 为主，先在自己的灵修生活里用顺，再交到你手上。</p>
+      <div class="actions">
+        <a class="btn primary" href="#apps">看看四款应用</a>
+        <a class="btn" href="https://www.pgyer.com/ruxiang" target="_blank" rel="noopener">下载祷告簿 <small>APK</small></a>
+      </div>
+    </div>
+    <div class="stackwrap">
+      <div class="stack" role="group" aria-label="三张经文卡片：祷告、读经、经文壁纸">
+        <div class="verse-card vc1">
+          <span class="mark">PRAYER</span>
+          <p>应当一无挂虑，只要凡事藉着祷告、祈求和感谢，将你们所要的告诉神。</p>
+          <cite>腓立比书 4:6</cite>
+        </div>
+        <div class="verse-card vc2">
+          <span class="mark">READING</span>
+          <p>你的话是我脚前的灯，是我路上的光。</p>
+          <cite>诗篇 119:105</cite>
+        </div>
+        <div class="verse-card vc3">
+          <span class="mark">WALLPAPER</span>
+          <p>你的言语在我上膛何等甘美，在我口中比蜜更甜！</p>
+          <cite>诗篇 119:103</cite>
+        </div>
+      </div>
+      <p class="stack-note">经文引自和合本</p>
+    </div>
+  </section>
+
+  <section id="apps" class="wrap">
+    <div class="sec-head">
+      <span class="path">/ apps</span>
+      <h2 data-edit-id="apps-title">四款应用</h2>
+    </div>
+    <p class="sec-note" data-edit-id="apps-note">每一款都从灵修生活里一件具体的小事出发：记下要祷告的事、读完当天的经文、把一节经文放到手机屏幕上、每天登记一次。</p>
+
+    <div class="apps">
+      <article class="app" id="app-prayer">
+        <div class="cover teal">
+          <span class="num">01 &nbsp;/&nbsp; PRAYER BOOK</span>
+          <p class="verse">应当一无挂虑，只要凡事藉着祷告、祈求和感谢，将你们所要的告诉神。</p>
+          <span class="ref">腓立比书 4:6</span>
+        </div>
+        <div class="app-body">
+          <h3 class="app-title">祷告簿 <span>Ruxiang</span></h3>
+          <p class="app-desc" data-edit-id="app-prayer-desc">记录祷告事项与进展，支持分类整理、打卡与云同步。为谁祷告、祷告了多久，不必再靠记忆。</p>
+          <ul class="tags"><li>Android</li><li>云同步</li><li>打卡与进展</li></ul>
+          <a class="app-link" href="https://www.pgyer.com/ruxiang" target="_blank" rel="noopener">在蒲公英下载安装包 →</a>
+        </div>
+      </article>
+
+      <article class="app" id="app-reading">
+        <div class="cover olive">
+          <span class="num">02 &nbsp;/&nbsp; DAILY READING</span>
+          <p class="verse">你的话是我脚前的灯，是我路上的光。</p>
+          <span class="ref">诗篇 119:105</span>
+        </div>
+        <div class="app-body">
+          <h3 class="app-title">每日读经打卡 <span>Bible Reading</span></h3>
+          <p class="app-desc" data-edit-id="app-reading-desc">每日读经加打卡记录，用日历看见自己坚持了多久。读经计划与打卡放在同一个界面里，不用来回切换。</p>
+          <ul class="tags"><li>Android</li><li>读经计划</li><li>打卡日历</li></ul>
+          <span class="app-pending">下载入口整理中</span>
+        </div>
+      </article>
+
+      <article class="app" id="app-wallpaper">
+        <div class="cover dusk">
+          <span class="num">03 &nbsp;/&nbsp; VERSE WALLPAPER</span>
+          <p class="verse">你的言语在我上膛何等甘美，在我口中比蜜更甜！</p>
+          <span class="ref">诗篇 119:103</span>
+        </div>
+        <div class="app-body">
+          <h3 class="app-title">经文壁纸 <span>Verse Wallpaper</span></h3>
+          <p class="app-desc" data-edit-id="app-wallpaper-desc">输入一句经文或一个关键词，生成契合意境的背景图并叠上经文，做出 1080×1920 的手机壁纸；Android 可一键设为锁屏或桌面。另有网页版，在手机浏览器里打开就能用。</p>
+          <ul class="tags"><li>Android</li><li>Web</li><li>和合本 31100 节</li></ul>
+          <a class="app-link" href="https://verse-wallpaper.app.workbuddy.host/?sharecode=IA37TTIH6E" target="_blank" rel="noopener">打开网页版 →</a>
+        </div>
+      </article>
+
+      <article class="app" id="app-holy">
+        <div class="cover plum">
+          <span class="num">04 &nbsp;/&nbsp; HOLY WAY</span>
+          <p class="verse">我靠着那加给我力量的，凡事都能作。</p>
+          <span class="ref">腓立比书 4:13</span>
+        </div>
+        <div class="app-body">
+          <h3 class="app-title">圣洁之路 <span>Shengjie Zhilu</span></h3>
+          <p class="app-desc" data-edit-id="app-holy-desc">每日登记，靠着那加给我力量的。每天记一次，把灵修里的领受与挣扎留下来。</p>
+          <ul class="tags"><li>Android</li><li>每日登记</li></ul>
+          <span class="app-pending">下载入口整理中</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="about" class="wrap">
+    <div class="sec-head">
+      <span class="path">/ about</span>
+      <h2 data-edit-id="about-title">关于这个工作室</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p data-edit-id="about-p1"><strong>Clover Studio 只有一个人。</strong>设计、开发、图标、文案和发布都是自己来，所以只做能用得下去的小东西，不做堆满功能的大平台。</p>
+        <p data-edit-id="about-p2">四款应用都围绕同一件事：把信仰生活里那些容易中断的小事——祷告、读经、看一句经文、每天登记——做成可以重复的动作。技术上都是 Flutter 构建，以 Android 为主；经文壁纸另有可以在浏览器里打开、也能添加到主屏的网页版。</p>
+        <p data-edit-id="about-p3">应用还在持续迭代，祷告簿已经更新到 1.1.0 版本，功能与体验会一点点补齐。</p>
+      </div>
+      <dl class="principles">
+        <div class="principle">
+          <dt>起点</dt>
+          <dd><b>从自己的需要出发。</b>先解决自己在灵修里遇到的麻烦，再考虑要不要给别人用。</dd>
+        </div>
+        <div class="principle">
+          <dt>做法</dt>
+          <dd><b>打开就能用。</b>祷告、读经、生成壁纸、每日登记，都是打开应用就能完成的动作，不绕路。</dd>
+        </div>
+        <div class="principle">
+          <dt>节奏</dt>
+          <dd><b>慢慢迭代。</b>发现问题就修，需要什么就补，版本号自己往前走。</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="contact" class="wrap">
+    <div class="sec-head">
+      <span class="path">/ contact</span>
+      <h2 data-edit-id="contact-title">联系</h2>
+    </div>
+    <p class="sec-note" data-edit-id="contact-note">用着有问题、想提需求，或者只是想说说你的用法，都可以直接找我。</p>
+    <div class="contact">
+      <a class="contact-card" href="mailto:clover.wang@qq.com">
+        <p class="k">EMAIL</p>
+        <p class="v">clover.wang@qq.com</p>
+        <p class="d">写邮件给我，问题与建议都可以</p>
+      </a>
+      <a class="contact-card" href="https://github.com/clover2024" target="_blank" rel="noopener">
+        <p class="k">GITHUB</p>
+        <p class="v">github.com/clover2024</p>
+        <p class="d">看代码与项目动态</p>
+      </a>
+      <a class="contact-card" href="https://www.pgyer.com/ruxiang" target="_blank" rel="noopener">
+        <p class="k">DOWNLOAD</p>
+        <p class="v">祷告簿安装包</p>
+        <p class="d">蒲公英分发页，Android 直接安装</p>
+      </a>
+      <a class="contact-card" href="https://verse-wallpaper.app.workbuddy.host/?sharecode=IA37TTIH6E" target="_blank" rel="noopener">
+        <p class="k">WEB APP</p>
+        <p class="v">经文壁纸网页版</p>
+        <p class="d">浏览器直接打开，可添加到主屏</p>
+      </a>
+    </div>
+    <p class="note">目前公开可获取的是祷告簿安装包与经文壁纸网页版；每日读经打卡、圣洁之路的下载入口还在整理，需要的话可以直接邮件问我。</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Clover Studio · 可萝工作室</span>
+    <span class="mono">FLUTTER · ANDROID · 和合本经文</span>
+  </div>
+</footer>
+
+<!-- html-runtime:start -->
+<style id="html-runtime-style">/* Shared editing chrome; independent of homepage/slide layouts. */
+.html-tools{position:fixed;left:0;top:0;z-index:10000;padding:14px;display:flex;gap:8px;opacity:0;transition:opacity .15s;background:#20212a;border-radius:0 0 12px 0;color:#fff}
+.edit-hotzone{position:fixed;left:0;top:0;width:100px;height:64px;z-index:9999}
+.edit-hotzone:hover+.html-tools,.html-tools:hover,.html-tools:focus-within,body.editing .html-tools{opacity:1}
+.html-tools button{position:static;transform:none;opacity:1;pointer-events:auto;font:600 14px/1.4 'PingFang SC','Microsoft YaHei',sans-serif;color:#fff;background:#343744;border:1px solid #777;padding:8px 12px;border-radius:5px;cursor:pointer}
+.html-tools button:focus-visible{outline:3px solid #ffcc68;outline-offset:3px}
+body.editing [data-edit-id]:not([data-note-for]){outline:2px dashed #ed9857;outline-offset:4px;cursor:text}
+.html-status{position:fixed;bottom:50px;left:24px;z-index:10001;background:#20212a;color:#fff;padding:12px 18px;max-width:min(580px,90vw);font:15px/1.6 'PingFang SC',sans-serif}
+.html-status:empty{display:none}
+[data-note-for]{display:none!important}
+@media(hover:none){.html-tools{opacity:1}}
+@media print{.edit-hotzone,.html-tools,.html-status{display:none!important}}
+@media(prefers-reduced-motion:reduce){.html-tools{transition:none}}
+</style>
+<script id="html-runtime">
+/* Shared runtime. Source of truth: assets/html-runtime.js; inline with bundle-html-runtime.mjs. */
+(() => {
+  'use strict';
+  if (window.HtmlTools) return;
+  const root = document.documentElement;
+  const hotzone = document.createElement('div');
+  hotzone.className = 'edit-hotzone';
+  hotzone.setAttribute('aria-hidden', 'true');
+  const toolbar = document.createElement('div');
+  toolbar.className = 'html-tools';
+  toolbar.innerHTML = '<button class="edit-toggle" aria-pressed="false">编辑</button><button id="exportHtml">导出 HTML</button>';
+  const status = document.createElement('div');
+  status.className = 'html-status'; status.setAttribute('role', 'status');
+  for (const el of [hotzone, toolbar, status]) el.dataset.runtimeGenerated = '';
+  document.body.append(hotzone, toolbar, status);
+  let active = false, warningTimer;
+  const key = (root.dataset.editKey || 'html-edits') + ':' + location.pathname + (root.dataset.editVersion ? ':' + root.dataset.editVersion : '');
+  let saved = {};
+  try { const data = JSON.parse(localStorage.getItem(key) || '{}'); if (data && typeof data === 'object' && !Array.isArray(data)) saved = data; } catch {}
+  const nodes = () => [...document.querySelectorAll('[data-edit-id]')];
+  function notify(text) { status.textContent = text; clearTimeout(warningTimer); warningTimer = setTimeout(() => status.textContent = '', 6000); }
+  function refresh({restore = false} = {}) {
+    const ids = new Set();
+    for (const n of nodes()) {
+      const id = n.dataset.editId;
+      if (!id || ids.has(id)) { notify('编辑 ID 缺失或重复，请先修复页面中的 data-edit-id'); continue; }
+      ids.add(id);
+      if (restore && Object.hasOwn(saved, id) && typeof saved[id] === 'string') n.innerHTML = saved[id];
+      n.contentEditable = String(active && !n.hasAttribute('data-note-for'));
+      n.spellcheck = false;
+    }
+  }
+  function save() {
+    // Retain IDs of temporarily filtered-out items; never map by DOM position.
+    for (const n of nodes()) saved[n.dataset.editId] = n.innerHTML;
+    try { localStorage.setItem(key, JSON.stringify(saved)); }
+    catch { notify('本地保存不可用或空间不足，请导出 HTML 保存修改。'); }
+    document.dispatchEvent(new CustomEvent('html:change'));
+  }
+  function setActive(value) {
+    active = Boolean(value); document.body.classList.toggle('editing', active);
+    toolbar.querySelector('.edit-toggle').textContent = active ? '结束编辑' : '编辑';
+    toolbar.querySelector('.edit-toggle').setAttribute('aria-pressed', String(active));
+    refresh();
+    if (!active) { if (document.activeElement?.closest('[data-edit-id]')) document.activeElement.blur(); save(); }
+  }
+  function exportHTML() {
+    save();
+    const clone = root.cloneNode(true);
+    clone.dataset.editVersion = 'export-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+    clone.querySelector('body').classList.remove('editing');
+    clone.querySelectorAll('[data-runtime-generated]').forEach(n => n.remove());
+    clone.querySelectorAll('[contenteditable]').forEach(n => n.setAttribute('contenteditable', 'false'));
+    document.dispatchEvent(new CustomEvent('html:before-export', {detail: {clone}}));
+    const url = URL.createObjectURL(new Blob(['<!doctype html>\n' + clone.outerHTML], {type:'text/html;charset=utf-8'}));
+    const a = document.createElement('a'); a.href = url;
+    a.download = (root.dataset.exportName || document.title || 'page').replace(/[\\/:*?"<>|]/g, '-') + '.html';
+    a.click(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+  const isTyping = target => Boolean(target?.closest?.('input,textarea,select,[contenteditable="true"]'));
+  toolbar.querySelector('.edit-toggle').onclick = () => setActive(!active);
+  toolbar.querySelector('#exportHtml').onclick = exportHTML;
+  hotzone.onclick = () => setActive(!active);
+  document.addEventListener('input', e => { if (e.target.closest?.('[data-edit-id]')) save(); });
+  document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') { e.preventDefault(); save(); return; }
+    if (e.key === 'Escape' && active) { e.preventDefault(); setActive(false); return; }
+    if (e.metaKey || e.ctrlKey || e.altKey || isTyping(e.target)) return;
+    if (e.key.toLowerCase() === 'e') { e.preventDefault(); setActive(!active); }
+  });
+  window.HtmlTools = {save, refresh, setActive, exportHTML, notify, isTyping, toolbar, get active() {return active;}, key};
+  refresh({restore:true});
+})();
+
+</script>
+<!-- html-runtime:end -->
+</body>
+</html>
