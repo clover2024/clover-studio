@@ -138,6 +138,8 @@
     .nav-links{gap:16px;font-size:12.5px}
     .brand span{display:none}
     .nav-mail{display:none}
+    h1{font-size:clamp(28px,7.4vw,34px);line-height:1.36}
+    .lede{font-size:15.5px}
     section{padding:56px 0}
     .cover{aspect-ratio:auto;min-height:172px;padding:24px}
     .app-body{padding:22px 24px 26px}
@@ -352,6 +354,8 @@ body.editing [data-edit-id]:not([data-note-for]){outline:2px dashed #ed9857;outl
 </style>
 <script id="html-runtime">
 /* Shared runtime. Source of truth: assets/html-runtime.js; inline with bundle-html-runtime.mjs. */
+/* 公开访问保持干净：只有 URL 带 ?edit=1 时才注入「编辑 / 导出 HTML」工具栏。 */
+if (/[?&]edit=1(&|$)/.test(location.search)) {
 (() => {
   'use strict';
   if (window.HtmlTools) return;
@@ -424,7 +428,7 @@ body.editing [data-edit-id]:not([data-note-for]){outline:2px dashed #ed9857;outl
   window.HtmlTools = {save, refresh, setActive, exportHTML, notify, isTyping, toolbar, get active() {return active;}, key};
   refresh({restore:true});
 })();
-
+}
 </script>
 <!-- html-runtime:end -->
 </body>
